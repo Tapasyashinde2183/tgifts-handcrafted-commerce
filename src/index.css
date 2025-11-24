@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+
+@theme {
+
+  --color-lightcolor: white;
+  --color-darkcolor: black;
+  --color-Maincolor: #d63179;
+  --color-Hovercolor: #065266;
+  --color-Secondcolor: #065266;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar-track {
+  background: #d1cccc;
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d63179;
+  border-radius: 100px;
+}
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 1.2s ease-out forwards;
+}
+
+@keyframes bounceSlow {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -10px); }
+}
+
+.animate-bounceSlow {
+  animation: bounceSlow 1.6s infinite ease-in-out;
+}
