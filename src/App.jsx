@@ -9,6 +9,9 @@ import ProductDetailPage from './Pages/ProductDetailPage';
 import MakerDetailPage from './Pages/MakerDetailPage';
 import CustomizeGiftPage from './Pages/CustomizeGiftPage';
 import CustomizeCatalog from './Pages/CustomizeCatalog';
+import CorporateCatalog from './Pages/CorporateCatalog';
+import BulkQuote from './Pages/BulkQuote';
+import SellerRegistration from './Pages/SellerRegistration';
 import './App.css'
 
 function App() {
@@ -22,8 +25,11 @@ function App() {
           <Route path="/FeaturedProductsPage" element={<FeaturedProductsPage/>} />
           <Route path="/product/:id" element={<ProductDetailPage />} />
           <Route path="/MakerDetailPage" element={<MakerDetailPage/>} />
-          <Route path="/CustomizeGiftPage" element={<CustomizeGiftPage/>} />
+         <Route path="/CustomizeGiftPage" element={<CustomizeGiftPage />} />
            <Route path="/CustomizeCatalog" element={<CustomizeCatalog/>} />
+            <Route path="/CorporateCatalog" element={<CorporateCatalog/>} />
+            <Route path="/BulkQuote" element={<BulkQuote/>} />
+            <Route path="/SellerRegistration" element={<SellerRegistration/>} />
 
            </Routes>
 
