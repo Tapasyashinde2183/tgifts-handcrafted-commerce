@@ -34,7 +34,7 @@ const makers = [
 
 export default function MeetTheMakers() {
   return (
-    <section className="py-16 px-6 bg-[#faf9f7] md:py-24">
+    <section className="py-10 px-6 bg-[#faf9f7] md:py-14">
       <div className="max-w-7xl mx-auto text-center">
         <h2 className="text-4xl md:text-5xl font-serif font-semibold text-[#065266] mb-4">
           Meet the Makers
@@ -54,7 +54,7 @@ export default function MeetTheMakers() {
                 <img
                   src={maker.image}
                   alt={maker.name}
-                  className="w-full h-96 object-cover transition-transform duration-700 group-hover:scale-110"
+                  className=" md:h-96 w-full h-50 md:96 object-cover transition-transform duration-700 group-hover:scale-110"
                 />
 
                 {/* Overlay on Hover */}
@@ -80,7 +80,7 @@ export default function MeetTheMakers() {
             </div>
           ))}
           {/* EXPLORE MORE BUTTON */}
-        <div className="mt-14 flex justify-center">
+        <div className="mt-10 flex justify-center">
           <a
             href="/collections"
             className="px-10 py-3 rounded-full bg-[#065266] text-white flex items-center justify-center gap-2 hover:bg-[#043c47] transition shadow-lg text-lg"
