@@ -71,7 +71,7 @@ export default function CustomizeGift() {
         {/* CTA Button */}
         <div className="text-center">
             <Link to="CustomizeCatalog">
-          <button className="inline-flex items-center gap-3 px-10 py-5 bg-pink-600 text-white font-medium text-lg rounded-full hover:bg-pink-700 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
+          <button className="inline-flex items-center gap-3 px-4 py-3 md:px-10 md:py-5 bg-pink-600 text-white  font-bold md:font-medium text-xs md:text-lg rounded-full hover:bg-pink-700 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1">
             <Sparkles className="w-6 h-6" />
             Start Customizing
           </button></Link>
