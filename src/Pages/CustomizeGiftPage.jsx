@@ -39,17 +39,17 @@ export default function CustomizeGiftPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* LEFT — LIVE PREVIEW */}
-          <div className="p-8 rounded-3xl bg-white shadow-lg space-y-6">
+          <div className="p-8 rounded-3xl bg-white shadow-lg space-y-6 h-[60%]">
             <h2 className="text-2xl font-semibold text-gray-800">
               Live Preview
             </h2>
 
-            <div className="relative bg-pink-50 rounded-3xl h-[500px] flex items-center justify-center shadow-md">
+            <div className="relative  h-[500px] flex items-center justify-center ">
               {/* Product Base */}
               <img
                 src="https://dimestore.in/cdn/shop/products/41r7e7uqP6L.jpg"
                 alt="Product"
-                className="h-[90%] rounded-xl shadow"
+                className="h-[80%] "
               />
 
               {/* Text Overlay */}
