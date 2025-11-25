@@ -31,7 +31,7 @@ export default function ResponsiveNavbar() {
             {/* Logo */}
             <div className="flex-shrink-0">
               <Link to="/" className="text-2xl font-bold text-Maincolor">
-                <img src="https://giftsunbound.com/logo.png" alt="logo" className="w-auto h-18" />
+                <img src="/logo.png" alt="logo" className="w-auto h-18" />
               </Link>
             </div>
 
@@ -70,7 +70,7 @@ export default function ResponsiveNavbar() {
             {/* Logo */}
             <div className="flex-shrink-0">
               <Link to="/" className="text-xl font-bold text-Maincolor">
-                LOGO
+               <img src="/logo.png" alt="logo" className="w-auto h-18" />
               </Link>
             </div>
 
