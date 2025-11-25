@@ -73,7 +73,7 @@ export default function FeaturedProductsPage() {
   ];
 
   return (
-    <section className="py-16 px-6 bg-[#faf9f7] relative">
+    <section className=" pt-4 py-6 px-6 bg-[#faf9f7] relative">
       <div className="max-w-7xl mx-auto pt-10">
 
         {/* ==== MOBILE FILTER BUTTON ==== */}
@@ -216,25 +216,29 @@ function FilterBox({ priceRange, setPriceRange }) {
   );
 }
 
-/* ======== PRODUCT CARD ======== */
+/* ======== IMPROVED RESPONSIVE PRODUCT CARD ======== */
 function ProductCard({ product, wishlist, toggleWishlist }) {
   return (
-    <div className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 cursor-pointer">
-      <div className="relative aspect-square overflow-hidden">
+    <div className="group bg-white rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-500 flex flex-col h-full">
+
+      {/* IMAGE */}
+      <div className="relative w-full aspect-square overflow-hidden">
         <img
           src={product.img}
           alt={product.title}
           className="w-full h-full object-cover group-hover:scale-110 transition duration-500"
         />
+
+        {/* WISHLIST ICON */}
         <button
           onClick={(e) => {
             e.stopPropagation();
             toggleWishlist(product.id);
           }}
-          className="absolute top-3 right-3 w-10 h-10 bg-white/80 backdrop-blur rounded-full flex items-center justify-center hover:scale-110 transition"
+          className="absolute top-3 right-3 w-9 h-9 bg-white/80 backdrop-blur rounded-full flex items-center justify-center hover:scale-110 transition"
         >
           <Heart
-            className={`w-5 h-5 ${
+            className={`w-4 h-4 ${
               wishlist.includes(product.id)
                 ? "fill-pink-600 text-pink-600"
                 : "text-gray-600"
@@ -243,23 +247,32 @@ function ProductCard({ product, wishlist, toggleWishlist }) {
         </button>
       </div>
 
-      <div className="p-4">
-        <h3 className="font-medium text-gray-800 text-sm line-clamp-2">
-          {product.title}
-        </h3>
-        <p className="text-xs text-gray-500 mt-1">by {product.maker}</p>
+      {/* DETAILS */}
+      <div className="p-4 flex flex-col justify-between flex-1">
 
-        <div className="flex items-center justify-between mt-3">
-          <p className="text-lg font-bold text-gray-900">
+        {/* TITLE + MAKER */}
+        <div className="min-w-0">
+          <h3 className="font-semibold text-gray-800 text-sm truncate">
+            {product.title}
+          </h3>
+          <p className="text-xs text-gray-500 truncate">by {product.maker}</p>
+        </div>
+
+        {/* PRICE + ADD BUTTON */}
+        <div className="flex items-center justify-between mt-3 w-full">
+          <p className="text-base font-bold text-gray-900 whitespace-nowrap">
             ₹{product.price.toLocaleString()}
           </p>
-          <Link to={`/product/${product.id}`}>
-            <button className="px-3 py-1.5 bg-pink-600 text-white text-xs rounded-full hover:bg-pink-700 transition flex items-center gap-1">
+
+          <Link to={`/product/${product.id}`} className="flex-shrink-0">
+            <button className="px-3 py-1.5 bg-pink-600 text-white text-xs rounded-full hover:bg-pink-700 transition flex items-center gap-1 whitespace-nowrap">
               <ShoppingBag className="w-3 h-3" /> Add
             </button>
           </Link>
         </div>
       </div>
+
     </div>
   );
 }
+
