@@ -10,11 +10,11 @@ export default function GiftsUnboundFooter() {
           {/* Logo + CIN */}
           <div className="col-span-2 md:col-span-1 space-y-6">
             <div className="flex items-center gap-3">
-              <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center shadow-lg">
-                {/* Replace with your actual logo */}
-                {/* <span className="text-pink-600 font-bold text-xl"></span> */}
+              <div className="w-30 h-24 bg-white rounded-xl flex items-center justify-center shadow-lg">
+                  <img src="/logo.png" alt="logo" className="w-auto h-auto" />
+              
               </div>
-              <span className="text-2xl font-bold">GIFTSUNBOUND</span>
+       
             </div>
             <p className="text-xs opacity-90">
               CIN: U47912PN2025OPC237247
