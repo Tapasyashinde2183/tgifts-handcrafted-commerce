@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Hero = () => {
   return (
@@ -27,10 +28,11 @@ const Hero = () => {
 
         {/* Buttons */}
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Link to="FeaturedProductsPage">
           <button className="px-8 py-3 bg-pink-600 rounded-full text-white font-medium shadow-lg 
             transition-all duration-300 ease-in-out hover:bg-pink-700 hover:scale-105">
             Explore Collections
-          </button>
+          </button></Link>
 
           <button className="px-8 py-3 bg-white/15 backdrop-blur-md border border-white/30 rounded-full 
             text-white font-medium shadow-lg transition-all duration-300 ease-in-out 
@@ -40,10 +42,10 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Scroll Indicator */}
+      {/* Scroll Indicator
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white text-3xl animate-bounceSlow">
         ↓
-      </div>
+      </div> */}
     </section>
   );
 };
