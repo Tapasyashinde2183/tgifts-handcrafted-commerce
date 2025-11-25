@@ -27,7 +27,7 @@ const collections = [
 
 const ExploreCollections = () => {
   return (
-    <section className="py-20 bg-[#faf7f5]">
+    <section className="py-10 bg-[#faf7f5]">
       <div className="max-w-7xl mx-auto px-6 text-center">
 
         {/* Heading */}
