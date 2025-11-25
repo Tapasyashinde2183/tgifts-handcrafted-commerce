@@ -1,15 +1,13 @@
 import React, { useState, useMemo } from "react";
-import { Search, Filter, Sliders, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Search,
+  Filter,
+  Sliders,
+  ChevronLeft,
+  ChevronRight,
+  X,
+} from "lucide-react";
 import { Link } from "react-router-dom";
-
-/**
- * CustomizeCatalog.jsx
- * - Grid catalog of customizable gifting products
- * - Filters: search, occasion, material, price range
- * - Sort: Popular / Price low-high / Price high-low
- * - Each card has image, title, price, short customization preview, and "Customize Now" button
- * - Uses local uploaded images from your project (replace or add more if needed)
- */
 
 export default function CustomizeCatalog() {
   const initialProducts = [
@@ -97,22 +95,18 @@ export default function CustomizeCatalog() {
 
   const [products] = useState(initialProducts);
 
-  // Filters / UI state
   const [search, setSearch] = useState("");
   const [selectedOccasion, setSelectedOccasion] = useState("All");
   const [selectedMaterial, setSelectedMaterial] = useState("All");
   const [priceRange, setPriceRange] = useState(5000);
-  const [sortBy, setSortBy] = useState("popular"); // popular | price-asc | price-desc
+  const [sortBy, setSortBy] = useState("popular");
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
-  // Pagination (simple)
   const [page, setPage] = useState(1);
   const perPage = 8;
 
   const occasions = useMemo(
-    () =>
-      Array.from(
-        new Set(products.flatMap((p) => p.occasions))
-      ),
+    () => Array.from(new Set(products.flatMap((p) => p.occasions))),
     [products]
   );
 
@@ -121,7 +115,6 @@ export default function CustomizeCatalog() {
     [products]
   );
 
-  // Filter + sort pipeline
   const filtered = useMemo(() => {
     let list = products.filter((p) => p.price <= priceRange);
 
@@ -152,8 +145,120 @@ export default function CustomizeCatalog() {
   const pages = Math.max(1, Math.ceil(filtered.length / perPage));
   const visible = filtered.slice((page - 1) * perPage, page * perPage);
 
+  const FilterSidebar = (
+    <aside className="w-72 bg-white h-full p-6 overflow-y-auto">
+      {/* Occasion */}
+      <h4 className="font-semibold text-gray-800 mb-3">Occasion</h4>
+      <div className="flex flex-col gap-2 mb-4">
+        <button
+          onClick={() => {
+            setSelectedOccasion("All");
+            setPage(1);
+          }}
+          className={`text-sm text-left px-3 py-2 rounded-lg ${
+            selectedOccasion === "All"
+              ? "bg-pink-50 text-pink-700"
+              : "hover:bg-gray-50"
+          }`}
+        >
+          All
+        </button>
+        {occasions.map((o) => (
+          <button
+            key={o}
+            onClick={() => {
+              setSelectedOccasion(o);
+              setPage(1);
+            }}
+            className={`text-sm text-left px-3 py-2 rounded-lg ${
+              selectedOccasion === o
+                ? "bg-pink-50 text-pink-700"
+                : "hover:bg-gray-50"
+            }`}
+          >
+            {o}
+          </button>
+        ))}
+      </div>
+
+      {/* Material */}
+      <h4 className="font-semibold text-gray-800 mb-3">Material</h4>
+      <div className="flex flex-col gap-2 mb-4">
+        <button
+          onClick={() => {
+            setSelectedMaterial("All");
+            setPage(1);
+          }}
+          className={`text-sm text-left px-3 py-2 rounded-lg ${
+            selectedMaterial === "All"
+              ? "bg-pink-50 text-pink-700"
+              : "hover:bg-gray-50"
+          }`}
+        >
+          All
+        </button>
+        {materials.map((m) => (
+          <button
+            key={m}
+            onClick={() => {
+              setSelectedMaterial(m);
+              setPage(1);
+            }}
+            className={`text-sm text-left px-3 py-2 rounded-lg ${
+              selectedMaterial === m
+                ? "bg-pink-50 text-pink-700"
+                : "hover:bg-gray-50"
+            }`}
+          >
+            {m}
+          </button>
+        ))}
+      </div>
+
+      {/* Price Slider */}
+      <h4 className="font-semibold text-gray-800 mb-3">
+        Max Price: ₹{priceRange}
+      </h4>
+      <input
+        type="range"
+        min={500}
+        max={10000}
+        step={100}
+        value={priceRange}
+        onChange={(e) => {
+          setPriceRange(Number(e.target.value));
+          setPage(1);
+        }}
+        className="w-full"
+      />
+
+      <div className="mt-6 flex gap-2">
+        <button
+          onClick={() => {
+            setSelectedOccasion("All");
+            setSelectedMaterial("All");
+            setPriceRange(10000);
+            setSearch("");
+            setSortBy("popular");
+            setPage(1);
+          }}
+          className="px-4 py-2 bg-white border rounded-full text-sm"
+        >
+          Reset
+        </button>
+
+        <button
+          onClick={() => setIsFilterOpen(false)}
+          className="px-4 py-2 bg-pink-600 text-white rounded-full text-sm"
+        >
+          Apply
+        </button>
+      </div>
+    </aside>
+  );
+
   return (
-    <section className="py-12 px-6 bg-[#faf9f7] min-h-screen">
+    <section className="py-12 px-4 bg-[#faf9f7] min-h-screen">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
@@ -162,11 +267,12 @@ export default function CustomizeCatalog() {
               Customize Gifts — Catalog
             </h1>
             <p className="text-gray-600 mt-1">
-              Browse customizable handcrafted gifts. Click "Customize Now" to personalize.
+              Browse customizable handcrafted gifts. Click "Customize" to personalize.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
+            {/* Search */}
             <div className="relative">
               <Search className="absolute left-3 top-3 text-gray-400" />
               <input
@@ -176,131 +282,82 @@ export default function CustomizeCatalog() {
                   setPage(1);
                 }}
                 placeholder="Search by product or maker"
-                className="pl-10 pr-4 py-2 rounded-full border border-gray-200 w-72 focus:ring-2 focus:ring-pink-200 outline-none"
+                className="pl-10 pr-4 py-2 rounded-full border border-gray-200 w-60 md:w-72"
               />
             </div>
 
-            <div className="hidden md:flex items-center gap-2 text-sm text-gray-600">
-              <Filter />
-              <span>Filters</span>
-            </div>
+            {/* Mobile filter */}
+            <button
+              onClick={() => setIsFilterOpen(true)}
+              className="md:hidden px-4 py-2 bg-white border rounded-full flex items-center gap-2"
+            >
+              <Filter size={16} />
+              Filters
+            </button>
 
-            <div className="flex items-center gap-2">
-              <select
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className="rounded-full border border-gray-200 px-4 py-2 bg-white"
-              >
-                <option value="popular">Popular</option>
-                <option value="price-asc">Price: Low to High</option>
-                <option value="price-desc">Price: High to Low</option>
-              </select>
+            {/* Desktop indicator */}
+            <div className="hidden md:flex items-center gap-2 text-sm text-gray-600">
+              <Filter size={16} />
+              <span>Filters</span>
             </div>
           </div>
         </div>
 
+        {/* Layout grid */}
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* Sidebar Filters */}
-          <aside className="bg-white rounded-3xl p-6 shadow-sm">
-            <h4 className="font-semibold text-gray-800 mb-3">Occasion</h4>
-            <div className="flex flex-col gap-2 mb-4">
-              <button
-                onClick={() => { setSelectedOccasion("All"); setPage(1); }}
-                className={`text-sm text-left px-3 py-2 rounded-lg ${selectedOccasion === "All" ? "bg-pink-50 text-pink-700" : "hover:bg-gray-50"}`}
-              >
-                All
-              </button>
-              {occasions.map((o) => (
-                <button
-                  key={o}
-                  onClick={() => { setSelectedOccasion(o); setPage(1); }}
-                  className={`text-sm text-left px-3 py-2 rounded-lg ${selectedOccasion === o ? "bg-pink-50 text-pink-700" : "hover:bg-gray-50"}`}
-                >
-                  {o}
-                </button>
-              ))}
-            </div>
+          {/* Desktop sidebar */}
+          <div className="hidden lg:block bg-white rounded-3xl p-6 shadow-sm h-max">
+            {FilterSidebar}
+          </div>
 
-            <h4 className="font-semibold text-gray-800 mb-3">Material</h4>
-            <div className="flex flex-col gap-2 mb-4">
-              <button
-                onClick={() => { setSelectedMaterial("All"); setPage(1); }}
-                className={`text-sm text-left px-3 py-2 rounded-lg ${selectedMaterial === "All" ? "bg-pink-50 text-pink-700" : "hover:bg-gray-50"}`}
-              >
-                All
-              </button>
-              {materials.map((m) => (
-                <button
-                  key={m}
-                  onClick={() => { setSelectedMaterial(m); setPage(1); }}
-                  className={`text-sm text-left px-3 py-2 rounded-lg ${selectedMaterial === m ? "bg-pink-50 text-pink-700" : "hover:bg-gray-50"}`}
-                >
-                  {m}
-                </button>
-              ))}
-            </div>
-
-            <h4 className="font-semibold text-gray-800 mb-3">Max Price: ₹{priceRange}</h4>
-            <input
-              type="range"
-              min="500"
-              max="10000"
-              step="100"
-              value={priceRange}
-              onChange={(e) => { setPriceRange(Number(e.target.value)); setPage(1); }}
-              className="w-full"
-            />
-
-            <div className="mt-6 flex gap-2">
-              <button
-                onClick={() => { setSelectedOccasion("All"); setSelectedMaterial("All"); setPriceRange(10000); setSearch(""); setSortBy("popular"); setPage(1); }}
-                className="px-4 py-2 bg-white border rounded-full text-sm"
-              >
-                Reset
-              </button>
-              <button
-                onClick={() => setPage(1)}
-                className="px-4 py-2 bg-pink-600 text-white rounded-full text-sm"
-              >
-                Apply
-              </button>
-            </div>
-          </aside>
-
-          {/* Grid */}
+          {/* Product grid */}
           <div className="lg:col-span-3">
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
               {visible.map((p) => (
-                <div key={p.id} className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition">
-                  {/* Image */}
+                <div
+                  key={p.id}
+                  className="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition"
+                >
                   <div className="relative aspect-square overflow-hidden">
-                    <img src={p.img} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    <div className="absolute top-3 left-3 bg-white/80 backdrop-blur rounded-full px-3 py-1 text-xs font-medium">{p.material}</div>
+                    <img
+                      src={p.img}
+                      alt={p.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    />
+                    <div className="absolute top-3 left-3 bg-white/80 px-3 py-1 text-xs rounded-full">
+                      {p.material}
+                    </div>
                   </div>
 
-                  {/* Content */}
                   <div className="p-4">
-                    <h3 className="font-semibold text-gray-800 text-sm line-clamp-2">{p.title}</h3>
+                    <h3 className="font-semibold text-gray-800 text-sm line-clamp-2">
+                      {p.title}
+                    </h3>
                     <p className="text-xs text-gray-500 mt-1">by {p.maker}</p>
 
-                    {/* preview small customization text */}
-                    <div className="mt-3 text-sm text-gray-600 h-10">
-                      <span className="text-pink-600 font-medium">Personalize:</span> Add name, choose color & wrap
+                    <div className="mt-3 h-10 text-sm text-gray-600">
+                      <span className="text-pink-600 font-medium">Personalize:</span>{" "}
+                      Add name, choose color & wrap
                     </div>
 
+                    {/* Customize button */}
                     <div className="mt-4 flex items-center justify-between">
                       <div>
-                        <p className="text-lg font-bold text-gray-900">₹{p.price.toLocaleString()}</p>
-                        <p className="text-xs text-gray-500">Free shipping over ₹2,000</p>
+                        <p className="text-lg font-bold text-gray-900">
+                          ₹{p.price}
+                        </p>
+                        <p className="text-xs text-gray-500">
+                          Free shipping over ₹2,000
+                        </p>
                       </div>
 
-                      <div className="flex items-center gap-2">
-                        <Link to="CustomizeGiftPage">
-                          <button className="px-4 py-2 bg-pink-600 text-white rounded-full text-sm flex items-center gap-2 hover:bg-pink-700 transition">
-                            <Sliders className="w-4 h-4" /> Customize
-                          </button>
-                        </Link>
-                      </div>
+                      {/* 🔥 FIXED LINK */}
+                      <Link to="/CustomizeGiftPage">
+                        <button className="px-4 py-2 bg-pink-600 text-white rounded-full text-sm flex items-center gap-2">
+                          <Sliders className="w-4 h-4" />
+                          Customize
+                        </button>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -314,26 +371,27 @@ export default function CustomizeCatalog() {
             </div>
 
             {/* Pagination */}
-            <div className="mt-8 flex items-center justify-between">
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="text-sm text-gray-600">
-                Showing {(page - 1) * perPage + 1}–{Math.min(page * perPage, filtered.length)} of {filtered.length} items
+                Showing {(page - 1) * perPage + 1}–
+                {Math.min(page * perPage, filtered.length)} of {filtered.length} items
               </div>
 
               <div className="flex items-center gap-2">
                 <button
-                  onClick={() => setPage((s) => Math.max(1, s - 1))}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page === 1}
                   className="px-3 py-2 rounded-full bg-white border disabled:opacity-50"
                 >
                   <ChevronLeft />
                 </button>
 
-                <div className="px-3 py-2 rounded-full bg-white border text-sm">
+                <div className="px-3 py-2 bg-white border rounded-full text-sm">
                   {page} / {pages}
                 </div>
 
                 <button
-                  onClick={() => setPage((s) => Math.min(pages, s + 1))}
+                  onClick={() => setPage((p) => Math.min(pages, p + 1))}
                   disabled={page === pages}
                   className="px-3 py-2 rounded-full bg-white border disabled:opacity-50"
                 >
@@ -343,6 +401,24 @@ export default function CustomizeCatalog() {
             </div>
           </div>
         </div>
+
+        {/* MOBILE FILTER DRAWER */}
+        {isFilterOpen && (
+          <div className="fixed inset-0 bg-black/40 flex justify-end z-50">
+            <div className="w-72 bg-white h-full shadow-xl p-6 relative">
+              <button
+                className="absolute right-4 top-4 text-gray-700"
+                onClick={() => setIsFilterOpen(false)}
+              >
+                <X size={22} />
+              </button>
+
+              <h2 className="text-xl font-semibold mb-6 text-[#065266]">Filters</h2>
+
+              {FilterSidebar}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
