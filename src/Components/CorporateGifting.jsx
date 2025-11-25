@@ -1,5 +1,6 @@
 import React from 'react';
 import { Palette, Package, Truck, HeartHandshake } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export default function CorporateGifting() {
   const categories = [
@@ -33,8 +34,8 @@ export default function CorporateGifting() {
   ];
 
   return (
-    <section className="py-16 px-6 bg-[#faf9f7] md:py-24">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+    <section className="py-14 px-4 sm:px-6 bg-[#faf9f7] md:py-24">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-start">
 
         {/* Left Side - Text & CTA */}
         <div className="space-y-10">
@@ -43,34 +44,39 @@ export default function CorporateGifting() {
               For Businesses
             </span>
 
-            <h2 className="mt-6 text-4xl md:text-5xl font-serif font-semibold text-gray-800 leading-tight">
-              Handmade Corporate Gifts That<br />
-              Impress with Intent
+            <h2 className="mt-6 text-3xl sm:text-4xl md:text-5xl font-serif font-semibold text-gray-800 leading-tight">
+              Handmade Corporate Gifts<br className="hidden sm:block" />
+              That Impress with Intent
             </h2>
 
-            <p className="mt-6 text-lg text-gray-600 leading-relaxed">
+            <p className="mt-4 sm:mt-6 text-base sm:text-lg text-gray-600 leading-relaxed">
               Make a lasting impression with sustainable, handcrafted corporate gifts.
               Perfect for festivals, employee onboarding, client appreciation, and special events.
             </p>
           </div>
 
           {/* Benefits Grid */}
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {benefits.map((item, i) => (
               <div key={i} className="flex items-start gap-4">
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 ${
-                  i === 0 ? 'bg-pink-100' :
-                  i === 1 ? 'bg-rose-100' :
-                  i === 2 ? 'bg-purple-100' :
-                  'bg-teal-100'
-                }`}>
-                  <item.icon className={`w-6 h-6 ${
-                    i === 0 ? 'text-pink-600' :
-                    i === 1 ? 'text-rose-600' :
-                    i === 2 ? 'text-purple-600' :
-                    'text-teal-600'
-                  }`} />
+                <div
+                  className={`w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 ${
+                    i === 0 ? 'bg-pink-100' :
+                    i === 1 ? 'bg-rose-100' :
+                    i === 2 ? 'bg-purple-100' :
+                    'bg-teal-100'
+                  }`}
+                >
+                  <item.icon
+                    className={`w-6 h-6 ${
+                      i === 0 ? 'text-pink-600' :
+                      i === 1 ? 'text-rose-600' :
+                      i === 2 ? 'text-purple-600' :
+                      'text-teal-600'
+                    }`}
+                  />
                 </div>
+
                 <div>
                   <h4 className="font-semibold text-gray-800">{item.title}</h4>
                   <p className="text-sm text-gray-600">{item.desc}</p>
@@ -81,17 +87,20 @@ export default function CorporateGifting() {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4">
-            <button className="px-8 py-4 bg-[#065266] text-white font-medium rounded-full hover:bg-[#065266]/80 hover:shadow-lg transition-all duration-300">
+            <Link to="/BulkQuote">
+            <button className="w-full sm:w-auto px-8 py-4 bg-[#065266] text-white font-medium rounded-full hover:bg-[#065266]/85 hover:shadow-lg transition-all duration-300">
               Request Bulk Quote
-            </button>
-            <button className="px-8 py-4 bg-white text-[#065266] font-medium rounded-full border border-[#065266] hover:bg-[#065266]/80 hover:text-white transition-all duration-300">
+            </button></Link>
+
+            <Link to="/CorporateCatalog">
+            <button className="w-full sm:w-auto px-8 py-4 bg-white text-[#065266] font-medium rounded-full border border-[#065266] hover:bg-[#065266] hover:text-white transition-all duration-300">
               View Corporate Catalog
-            </button>
+            </button></Link>
           </div>
         </div>
 
         {/* Right Side - Category Cards */}
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {categories.map((cat, i) => (
             <div
               key={i}
