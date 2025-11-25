@@ -1,4 +1,6 @@
 import React from "react";
+import { Link } from "react-router-dom";
+
 import {
   Leaf,
   Users,
@@ -73,6 +75,16 @@ const WhyHandmade = () => {
             </div>
           ))}
         </div>
+         <div className="mt-10 flex justify-center">
+
+                <Link to="/SellerRegistration">
+                  <button                    href="/collections"
+                    className="px-10 py-3 rounded-full bg-[#065266] text-white flex items-center justify-center gap-2 hover:bg-[#043c47] transition shadow-lg text-lg"
+                  >
+                    Become Artisans
+                    
+                  </button></Link>
+                </div>
       </div>
     </section>
   );
