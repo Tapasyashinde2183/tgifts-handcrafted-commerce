@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Heart, ShoppingBag, Star, Truck, RefreshCw, Shield } from 'lucide-react';
+import { Heart, ShoppingBag, Star, Truck, RefreshCw, Shield,  } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export default function ProductDetailPage() {
   const [selectedImage, setSelectedImage] = useState(0);
@@ -23,7 +24,7 @@ export default function ProductDetailPage() {
     <section className="py-16 px-6 bg-[#faf9f7]">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          
+
           {/* Left: Images */}
           <div className="space-y-6">
 
@@ -50,9 +51,8 @@ export default function ProductDetailPage() {
                 <button
                   key={i}
                   onClick={() => setSelectedImage(i)}
-                  className={`aspect-square rounded-2xl overflow-hidden ring-2 ring-offset-4 ${
-                    selectedImage === i ? 'ring-pink-600' : 'ring-transparent'
-                  } transition-all`}
+                  className={`aspect-square rounded-2xl overflow-hidden ring-2 ring-offset-4 ${selectedImage === i ? 'ring-pink-600' : 'ring-transparent'
+                    } transition-all`}
                 >
                   <img
                     src={img}
@@ -71,7 +71,7 @@ export default function ProductDetailPage() {
                 Handcrafted Wooden Jewelry Box Set
               </h1>
               <p className="text-lg text-gray-600 mt-2">by <span className="font-medium text-pink-600">Rajesh Kumar</span> • Rajasthan, India</p>
-              
+
               <div className="flex items-center gap-4 mt-4">
                 <div className="flex items-center">
                   {[...Array(5)].map((_, i) => (
@@ -89,8 +89,8 @@ export default function ProductDetailPage() {
             </div>
 
             <p className="text-gray-700 leading-relaxed">
-              Exquisite hand-carved wooden jewelry box set made from sustainable sheesham wood. 
-              Features intricate floral motifs inspired by Rajasthani heritage. 
+              Exquisite hand-carved wooden jewelry box set made from sustainable sheesham wood.
+              Features intricate floral motifs inspired by Rajasthani heritage.
               Perfect for gifting or adding timeless elegance to your dressing table.
             </p>
 
@@ -128,11 +128,12 @@ export default function ProductDetailPage() {
                   <span className="px-8 font-medium">{quantity}</span>
                   <button onClick={() => setQuantity(quantity + 1)} className="px-5 py-4 hover:bg-gray-50 transition">+</button>
                 </div>
-
-                <button className="flex-1 py-5 bg-pink-600 text-white font-medium text-lg rounded-2xl hover:bg-pink-700 hover:shadow-xl transition-all flex items-center justify-center gap-3">
-                  <ShoppingBag className="w-6 h-6" />
-                  Add to Cart
-                </button>
+                <Link to="/cart" className="flex-1">
+                  <button className="w-full py-5 bg-pink-600 text-white font-medium text-lg rounded-2xl hover:bg-pink-700 hover:shadow-xl transition-all flex items-center justify-center gap-3">
+                    <ShoppingBag className="w-6 h-6" />
+                    Add to Cart
+                  </button>
+                </Link>
 
                 <button className="px-6 py-5 bg-white border-2 border-pink-600 text-pink-600 font-medium rounded-2xl hover:bg-pink-50 transition">
                   Buy Now
