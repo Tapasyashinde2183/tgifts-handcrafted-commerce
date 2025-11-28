@@ -12,6 +12,7 @@ import CustomizeCatalog from './Pages/CustomizeCatalog';
 import CorporateCatalog from './Pages/CorporateCatalog';
 import BulkQuote from './Pages/BulkQuote';
 import SellerRegistration from './Pages/SellerRegistration';
+import AddToCart from "./Pages/AddToCart";
 import './App.css'
 
 function App() {
@@ -30,6 +31,7 @@ function App() {
             <Route path="/CorporateCatalog" element={<CorporateCatalog/>} />
             <Route path="/BulkQuote" element={<BulkQuote/>} />
             <Route path="/SellerRegistration" element={<SellerRegistration/>} />
+            <Route path="/cart" element={<AddToCart />} />
 
            </Routes>
 
