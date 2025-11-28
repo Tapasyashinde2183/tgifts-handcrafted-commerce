@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Upload, Type, Palette, Gift, Image as ImageIcon, ShoppingBag } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function CustomizeGiftPage() {
   const [customText, setCustomText] = useState("");
@@ -187,11 +188,11 @@ export default function CustomizeGiftPage() {
 
               <div className="flex items-center justify-between">
                 <p className="text-2xl font-bold">₹{total.toLocaleString()}</p>
-
+                  <Link to="/cart" >
                 <button className="px-6 py-4 bg-pink-600 text-white rounded-full font-medium flex items-center gap-2 hover:bg-pink-700 transition">
                   <ShoppingBag className="w-5 h-5" />
                   Add to Cart
-                </button>
+                </button></Link>
               </div>
             </div>
           </div>
