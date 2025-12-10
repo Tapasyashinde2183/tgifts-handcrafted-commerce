@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, Links } from "react-router-dom";
 
 const Hero = () => {
   return (
@@ -34,11 +34,12 @@ const Hero = () => {
             Explore Collections
           </button></Link>
 
+        <Link to ="CustomizeCatalog">
           <button className="px-8 py-3 bg-white/15 backdrop-blur-md border border-white/30 rounded-full 
             text-white font-medium shadow-lg transition-all duration-300 ease-in-out 
             hover:bg-white/25 hover:scale-105">
             Shop Personalized Gifts
-          </button>
+          </button></Link>
         </div>
       </div>
 
