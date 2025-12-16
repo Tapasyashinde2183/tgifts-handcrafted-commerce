@@ -77,12 +77,12 @@ export default function FeaturedProductsPage() {
       <div className="max-w-7xl mx-auto pt-10">
 
         {/* ==== MOBILE FILTER BUTTON ==== */}
-        <div className="lg:hidden flex justify-between mb-6">
+        <div className="lg:hidden flex mt-10 justify-between mb-6">
           <button
             onClick={() => setIsFilterOpen(true)}
-            className="px-4 py-3 bg-pink-600 text-white rounded-full flex items-center gap-2 shadow-md"
+            className="px-4 py- bg-pink-600 text-white rounded-full flex items-center gap-2 shadow-md"
           >
-            <SlidersHorizontal className="w-5 h-5" /> Filters
+            <SlidersHorizontal className=" py w-5 h-5" /> Filters
           </button>
         </div>
 
@@ -108,7 +108,7 @@ export default function FeaturedProductsPage() {
 
           {/* ================= FILTER DRAWER (MOBILE) ================= */}
           <div
-            className={`fixed top-0 left-0 h-full w-72 bg-white shadow-2xl z-50 p-6 transform transition-transform duration-300 lg:hidden
+            className={`fixed top-0 left-0 h-full w-72  bg-white shadow-2xl z-50 p-6 transform transition-transform duration-300 lg:hidden
               ${isFilterOpen ? "translate-x-0" : "-translate-x-full"}`}
           >
             <div className="flex justify-between items-center mb-6">

@@ -82,7 +82,7 @@ export default function MeetTheMakers() {
           {/* EXPLORE MORE BUTTON */}
         <div className="mt-10 flex justify-center">
           <a
-            href="/collections"
+            href="/MakerDetailPage"
             className="px-10 py-3 rounded-full bg-[#065266] text-white flex items-center justify-center gap-2 hover:bg-[#043c47] transition shadow-lg text-lg"
           >
             Know more stories

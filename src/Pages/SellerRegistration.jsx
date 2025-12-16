@@ -14,7 +14,7 @@ export default function SellerRegistration() {
   const [file, setFile] = useState(null);
 
   return (
-    <section className="bg-gradient-to-b from-[#faf9f7] to-white min-h-screen py-20 px-6">
+    <section className="bg-gradient-to-b from-[#faf9f7] to-white min-h-screen mt-10 py-20 px-6">
       <div className="max-w-5xl mx-auto">
 
         {/* ---------- HEADER ---------- */}

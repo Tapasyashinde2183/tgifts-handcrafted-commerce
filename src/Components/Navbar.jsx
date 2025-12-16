@@ -1,6 +1,5 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-
 import {
   ShoppingCart,
   Home,
@@ -9,31 +8,57 @@ import {
   Info,
   Menu,
   X,
+  Search,
+  Heart,
+  User,
+  Settings,
+  LogOut,
+  Package,
 } from "lucide-react";
 
 export default function ResponsiveNavbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [cartCount, setCartCount] = useState(3);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [search, setSearch] = useState("");
+
+  const [cartCount] = useState(3);
+  const [wishlistCount] = useState(2);
+
+  const profileRef = useRef(null);
 
   const navLinks = [
     { name: "Home", path: "/", icon: Home },
-    { name: "Products", path: "/shop", icon: ShoppingBag },
-    { name: "Categories", path: "/categories", icon: Grid },
-    { name: "About", path: "/about", icon: Info },
+    { name: "Products", path: "/FeaturedProductsPage", icon: ShoppingBag },
+    { name: "About", path: "/about", icon: Grid },
+    { name: "Brand partner", path: "/BrandPartnerLanding", icon: Info },
   ];
+
+  // Close profile dropdown when clicking outside
+  useEffect(() => {
+    const close = (e) => {
+      if (profileRef.current && !profileRef.current.contains(e.target)) {
+        setIsProfileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, []);
 
   return (
     <>
-      {/* Desktop Navbar */}
-      <nav className="hidden md:block bg-white shadow-sm sticky top-0 left-0 right-0 z-50 w-full">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* ================= Desktop Navbar ================= */}
+      <nav className="hidden md:block bg-white shadow-sm sticky top-0 z-50 w-full">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="flex justify-between items-center h-20">
+
             {/* Logo */}
-            <div className="flex-shrink-0">
-              <Link to="/" className="text-2xl font-bold text-Maincolor">
-                <img src="/logo.png" alt="logo" className="w-auto h-18" />
-              </Link>
-            </div>
+            <Link to="/">
+              <img
+                src="/banners/TGifts logo.jpg"
+                alt="logo"
+                className="h-16 w-auto"
+              />
+            </Link>
 
             {/* Desktop Navigation */}
             <div className="flex space-x-8">
@@ -41,106 +66,189 @@ export default function ResponsiveNavbar() {
                 <Link
                   key={link.name}
                   to={link.path}
-                  className="text-Secondcolor hover:text-Maincolor transition-colors duration-200 font-medium"
+                  className="text-Secondcolor hover:text-Maincolor font-medium transition"
                 >
                   {link.name}
                 </Link>
               ))}
             </div>
 
-            {/* Cart Icon */}
-            <div className="relative">
-              <button className="p-2 text-Secondcolor hover:text-Maincolor transition-colors duration-200">
-                <ShoppingCart size={24} />
-                {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-Maincolor text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
-                    {cartCount}
-                  </span>
+            {/* Desktop Search */}
+            <div className="hidden lg:flex items-center border rounded-full px-3 py-1">
+              <Search size={16} className="text-gray-400" />
+              <input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search handmade gifts"
+                className="ml-2 text-sm outline-none w-40"
+              />
+            </div>
+
+            {/* Desktop Icons */}
+            <div className="flex items-center gap-4 relative">
+
+              {/* Wishlist */}
+              <Link to="/wishlist" className="relative">
+                <Heart size={22} />
+                {wishlistCount > 0 && (
+                  <span className="badge">{wishlistCount}</span>
                 )}
-              </button>
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* Tablet Navbar */}
-      <nav className="hidden sm:block md:hidden bg-white shadow-md fixed top-0 left-0 right-0 z-50">
-        <div className="px-4">
-          <div className="flex justify-between items-center h-16">
-            {/* Logo */}
-            <div className="flex-shrink-0">
-              <Link to="/" className="text-xl font-bold text-Maincolor">
-               <img src="/logo.png" alt="logo" className="w-auto h-18" />
               </Link>
-            </div>
 
-            {/* Hamburger Menu */}
-            <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 text-Secondcolor"
-            >
-              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-
-          {/* Dropdown Menu */}
-          {isMobileMenuOpen && (
-            <div className="pb-4 space-y-2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.path}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-4 py-2 text-Secondcolor hover:bg-blue-50 hover:text-Maincolor rounded transition-colors duration-200"
-                >
-                  {link.name}
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      </nav>
-
-      {/* Mobile Top Bar */}
-      <div className="sm:hidden bg-white shadow-md fixed top-0 left-0 right-0 z-50">
-        <div className="px-4">
-          <div className="flex justify-between items-center h-20">
-            <Link to="/" className="text-xl font-bold text-Maincolor">
-              <img src="/logo.png" alt="logo" className="w-auto h-15" />
-            </Link>
-
-            <div className="relative">
-              <button className="p-2 text-Secondcolor">
+              {/* Cart */}
+              <Link to="/cart" className="relative">
                 <ShoppingCart size={22} />
                 {cartCount > 0 && (
-                  <span className="absolute top-0 right-0 bg-Maincolor text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
-                    {cartCount}
-                  </span>
+                  <span className="badge">{cartCount}</span>
                 )}
-              </button>
+              </Link>
+
+              {/* Profile (Desktop Only) */}
+              <div ref={profileRef} className="relative">
+                <button onClick={() => setIsProfileOpen(!isProfileOpen)}>
+                  <User size={22} />
+                </button>
+
+                {isProfileOpen && (
+                  <div className="absolute right-0 mt-3 w-48 bg-white border rounded-xl shadow-lg overflow-hidden z-50">
+                    <Link to="/profile/settings" className="menu-item">
+                      <Settings size={16} /> Settings
+                    </Link>
+                    <Link to="/orders" className="menu-item">
+                      <Package size={16} /> Order History
+                    </Link>
+                    <button className="menu-item text-red-500">
+                      <LogOut size={16} /> Logout
+                    </button>
+                  </div>
+                )}
+              </div>
+
             </div>
           </div>
         </div>
-      </div>
+      </nav>
 
-      {/* Mobile Bottom Navbar */}
-      <nav className="sm:hidden bg-white shadow-lg fixed bottom-0 left-0 right-0 z-50 border-t border-gray-200">
-        <div className="flex justify-around items-center h-18">
-          {navLinks.map((link) => {
-            const Icon = link.icon;
-            return (
+      {/* ================= Mobile Top Bar ================= */}
+      <div className="md:hidden bg-white shadow fixed top-0 inset-x-0 z-50">
+        <div className="flex items-center justify-between px-4 h-16">
+          <Link to="/">
+            <img
+              src="/banners/TGifts logo.jpg"
+              alt="logo"
+              className="h-10 w-auto"
+            />
+          </Link>
+
+          <div className="flex items-center gap-4">
+            <Link to="/wishlist" className="relative">
+              <Heart size={22} />
+              {wishlistCount > 0 && (
+                <span className="badge">{wishlistCount}</span>
+              )}
+            </Link>
+
+            <Link to="/cart" className="relative">
+              <ShoppingCart size={22} />
+              {cartCount > 0 && (
+                <span className="badge">{cartCount}</span>
+              )}
+            </Link>
+
+            <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+              {isMobileMenuOpen ? <X /> : <Menu />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Search */}
+        <div className="px-4 pb-3">
+          <div className="flex items-center border rounded-full px-3 py-2">
+            <Search size={16} className="text-gray-400" />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search handmade gifts"
+              className="ml-2 text-sm outline-none w-full"
+            />
+          </div>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="px-4 pb-4 space-y-2">
+            {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
-                className="flex flex-col items-center justify-center flex-1 text-gray-600 hover:text-Maincolor transition-colors duration-200"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block py-2 text-Secondcolor"
               >
-                <Icon size={24} />
-                <span className="text-xs mt-1">{link.name}</span>
+                {link.name}
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* ================= Mobile Bottom Navbar ================= */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 bg-white border-t shadow z-50">
+        <div className="flex justify-around py-2">
+          {navLinks.slice(0, 3).map((link) => {
+            const Icon = link.icon;
+            return (
+              <Link key={link.name} to={link.path} className="mobile-nav-item">
+                <Icon size={22} />
+                <span>{link.name}</span>
               </Link>
             );
           })}
+
+          {/* Brand Partner (Mobile Only) */}
+          <Link to="/BrandPartnerLanding" className="mobile-nav-item">
+            <Info size={22} />
+            <span> Brand Partner</span>
+          </Link>
         </div>
       </nav>
+
+      {/* ================= Utility Styles ================= */}
+      <style jsx="true">{`
+        .badge {
+          position: absolute;
+          top: -6px;
+          right: -6px;
+          background: #d63179;
+          color: white;
+          font-size: 10px;
+          height: 18px;
+          width: 18px;
+          border-radius: 9999px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .menu-item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 16px;
+          font-size: 14px;
+        }
+        .menu-item:hover {
+          background: #f9fafb;
+        }
+        .mobile-nav-item {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          font-size: 11px;
+          color: #6b7280;
+        }
+        .mobile-nav-item:hover {
+          color: #d63179;
+        }
+      `}</style>
     </>
   );
 }

@@ -27,7 +27,7 @@ export default function CustomizeGiftPage() {
 
   return (
     <section className="py-16 px-6 bg-[#faf9f7]">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mt-10  mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-800">
@@ -45,12 +45,12 @@ export default function CustomizeGiftPage() {
               Live Preview
             </h2>
 
-            <div className="relative  h-[500px] flex items-center justify-center ">
+            <div className="relative  md:h-[500px] h-[490px] md:flex items-center justify-center ">
               {/* Product Base */}
               <img
                 src="https://dimestore.in/cdn/shop/products/41r7e7uqP6L.jpg"
                 alt="Product"
-                className="h-[80%] "
+                className="md:h-[80%]"
               />
 
               {/* Text Overlay */}

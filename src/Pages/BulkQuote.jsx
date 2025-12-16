@@ -6,7 +6,7 @@ export default function BulkQuote() {
 
   return (
     <section className="bg-[#faf9f7] min-h-screen py-16 px-6">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-5xl mt-10 mx-auto">
 
         {/* HERO */}
         <div className="text-center mb-12">
